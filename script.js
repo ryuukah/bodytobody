@@ -2,51 +2,63 @@
 const images = [
   "image1.jpg",
   "image2.jpg",
-  "image3.jpg",
-  "image4.jpg"
+  "image3.jpg"
 ];
 
 const container = document.getElementById("pageContainer");
 const currentPage = document.getElementById("currentPage");
 const nextPage = document.getElementById("nextPage");
-const flippingPage = document.getElementById("flippingPage");
+const turningPage = document.getElementById("turningPage");
 
 let currentIndex = 0;
 let isAnimating = false;
 
-function showNextImage() {
+const currentImage = currentPage.querySelector("img");
+const turningImage = turningPage.querySelector("img");
+
+// Preload images
+images.forEach(src => {
+  const img = new Image();
+  img.src = src;
+});
+
+function updateNextImage() {
+  const nextIndex = (currentIndex + 1) % images.length;
+  nextPage.src = images[nextIndex];
+}
+
+function turnPage() {
   if (isAnimating) return;
 
   isAnimating = true;
 
   const nextIndex = (currentIndex + 1) % images.length;
 
-  // Prepare the next image underneath
-  nextPage.querySelector("img").src = images[nextIndex];
+  // Prepare the image underneath
+  nextPage.src = images[nextIndex];
 
-  // Put the current image on the turning page
-  flippingPage.querySelector("img").src = images[currentIndex];
+  // Copy the current image onto the turning page
+  turningImage.src = images[currentIndex];
 
   // Restart animation
-  flippingPage.classList.remove("active");
-  void flippingPage.offsetWidth;
+  turningPage.classList.remove("active");
+  void turningPage.offsetWidth;
 
-  flippingPage.classList.add("active");
+  turningPage.classList.add("active");
 
   setTimeout(() => {
+    // Move to the next image
     currentIndex = nextIndex;
 
-    // Update the visible image
-    currentPage.querySelector("img").src = images[currentIndex];
+    currentImage.src = images[currentIndex];
 
     // Prepare the following image
-    const followingIndex = (currentIndex + 1) % images.length;
-    nextPage.querySelector("img").src = images[followingIndex];
+    updateNextImage();
 
-    flippingPage.classList.remove("active");
+    turningPage.classList.remove("active");
 
     isAnimating = false;
-  }, 800);
+  }, 1000);
 }
 
-container.addEventListener("click", showNextImage);
+container.addEventListener("click", turnPage);
