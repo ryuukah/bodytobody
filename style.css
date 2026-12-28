@@ -1,0 +1,81 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  overflow: hidden;
+}
+
+.widget {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+}
+
+.page-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  perspective: 1500px;
+  cursor: pointer;
+}
+
+.page {
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.page img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.current {
+  position: relative;
+  z-index: 2;
+}
+
+.next {
+  z-index: 1;
+}
+
+.flipping {
+  z-index: 3;
+  display: none;
+  transform: rotateY(0deg);
+  box-shadow: 3px 0 8px rgba(0, 0, 0, 0.12);
+}
+
+.flipping.active {
+  display: block;
+  animation: pageTurn 0.8s ease-in-out forwards;
+}
+
+@keyframes pageTurn {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(-180deg);
+  }
+}
